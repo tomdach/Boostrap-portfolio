@@ -1,146 +1,141 @@
-  $(document).ready(function() {
-    $('#contact_form').bootstrapValidator({
-        // To use feedback icons, ensure that you use Bootstrap v3.1.0 or later
-        feedbackIcons: {
-            valid: 'glyphicon glyphicon-ok',
-            invalid: 'glyphicon glyphicon-remove',
-            validating: 'glyphicon glyphicon-refresh'
-        },
-        fields: {
-            first_name: {
-                validators: {
-                        stringLength: {
-                        min: 2,
-                    },
-                        notEmpty: {
-                        message: 'Please supply your first name'
-                    }
-                }
-            },
-             last_name: {
-                validators: {
-                     stringLength: {
-                        min: 2,
-                    },
-                    notEmpty: {
-                        message: 'Please supply your last name'
-                    }
-                }
-            },
-            email: {
-                validators: {
-                    notEmpty: {
-                        message: 'Please supply your email address'
-                    },
-                    emailAddress: {
-                        message: 'Please supply a valid email address'
-                    }
-                }
-            },
-            phone: {
-                validators: {
-                    notEmpty: {
-                        message: 'Please supply your phone number'
-                    },
-                    phone: {
-                        country: 'US',
-                        message: 'Please supply a vaild phone number with area code'
-                    }
-                }
-            },
-            address: {
-                validators: {
-                     stringLength: {
-                        min: 8,
-                    },
-                    notEmpty: {
-                        message: 'Please supply your street address'
-                    }
-                }
-            },
-            city: {
-                validators: {
-                     stringLength: {
-                        min: 4,
-                    },
-                    notEmpty: {
-                        message: 'Please supply your city'
-                    }
-                }
-            },
-            state: {
-                validators: {
-                    notEmpty: {
-                        message: 'Please select your state'
-                    }
-                }
-            },
-            zip: {
-                validators: {
-                    notEmpty: {
-                        message: 'Please supply your zip code'
-                    },
-                    zipCode: {
-                        country: 'US',
-                        message: 'Please supply a vaild zip code'
-                    }
-                }
-            },
-            comment: {
-                validators: {
-                      stringLength: {
-                        min: 10,
-                        max: 200,
-                        message:'Please enter at least 10 characters and no more than 200'
-                    },
-                    notEmpty: {
-                        message: 'Please supply a description of your project'
-                    }
-                    }
-                }
-            }
-        })
-        .on('success.form.bv', function(e) {
-            $('#success_message').slideDown({ opacity: "show" }, "slow") // Do something ...
-                $('#contact_form').data('bootstrapValidator').resetForm();
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('contact_form');
+  const successMessage = document.getElementById('success_message');
+  const changeSizeButton = document.getElementById('changeSize');
+  const backgroundButton = document.getElementById('changeSize1');
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinksId = navToggle?.getAttribute('data-nav-target');
+  const navLinks = navLinksId ? document.getElementById(navLinksId) : null;
+  const footerYear = document.getElementById('year');
 
-            // Prevent form submission
-            e.preventDefault();
+  if (footerYear) {
+    footerYear.textContent = new Date().getFullYear();
+  }
 
-            // Get the form instance
-            var $form = $(e.target);
+  const highlightField = (input, message = '') => {
+    const field = input.closest('.form-field');
+    if (!field) return;
+    const messageNode = field.querySelector('.field-message');
 
-            // Get the BootstrapValidator instance
-            var bv = $form.data('bootstrapValidator');
+    if (message) {
+      field.classList.add('has-error');
+      input.setAttribute('aria-invalid', 'true');
+      if (messageNode) {
+        messageNode.textContent = message;
+      }
+    } else {
+      field.classList.remove('has-error');
+      input.removeAttribute('aria-invalid');
+      if (messageNode) {
+        messageNode.textContent = '';
+      }
+    }
+  };
 
-            // Use Ajax to submit form data
-            $.post($form.attr('action'), $form.serialize(), function(result) {
-                console.log(result);
-            }, 'json');
-        });
+  const validators = [
+    {
+      name: 'first_name',
+      required: true,
+      min: 2,
+      message: 'Veuillez renseigner votre prénom (2 caractères min).'
+    },
+    {
+      name: 'last_name',
+      required: true,
+      min: 2,
+      message: 'Veuillez renseigner votre nom (2 caractères min).'
+    },
+    {
+      name: 'email',
+      required: true,
+      type: 'email',
+      message: 'Merci d\'indiquer une adresse e-mail valide.'
+    },
+    {
+      name: 'phone',
+      pattern: /^([+]?\d[\d\s-]{7,})?$/,
+      message: 'Le numéro de téléphone semble incorrect.'
+    },
+    {
+      name: 'state',
+      required: true,
+      message: 'Merci de sélectionner votre région.'
+    },
+    {
+      name: 'zip',
+      pattern: /^(\d{4,6})?$/,
+      message: 'Le code postal doit contenir entre 4 et 6 chiffres.'
+    },
+    {
+      name: 'comment',
+      required: true,
+      min: 10,
+      message: 'Décrivez votre projet en quelques phrases (10 caractères min).'
+    }
+  ];
+
+  if (form) {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      let hasError = false;
+
+      validators.forEach(({ name, required, min, pattern, type, message }) => {
+        const input = form.elements[name];
+        if (!input) return;
+        const value = input.value.trim();
+        let error = '';
+
+        if (required && !value) {
+          error = message;
+        } else if (min && value && value.length < min) {
+          error = message;
+        } else if (type === 'email' && value) {
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailPattern.test(value)) {
+            error = message;
+          }
+        } else if (pattern && value && !pattern.test(value)) {
+          error = message;
+        }
+
+        highlightField(input, error);
+        if (error) {
+          hasError = true;
+        }
+      });
+
+      if (!hasError) {
+        if (successMessage) {
+          successMessage.classList.add('visible');
+          const firstName = form.elements['first_name']?.value.trim() || 'à vous';
+          successMessage.textContent = `Merci ${firstName} ! Votre message m'a bien été envoyé.`;
+        }
+        form.reset();
+        setTimeout(() => successMessage?.classList.remove('visible'), 6000);
+      }
+    });
+  }
+
+  if (changeSizeButton) {
+    let isLarge = false;
+    changeSizeButton.addEventListener('click', () => {
+      isLarge = !isLarge;
+      const newSize = isLarge ? '18px' : '16px';
+      document.documentElement.style.setProperty('--base-font-size', newSize);
+      changeSizeButton.textContent = isLarge ? 'A-' : 'A+';
+    });
+  }
+
+  if (backgroundButton) {
+    backgroundButton.addEventListener('click', () => {
+      document.body.classList.toggle('alt-background');
+    });
+  }
+
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
 });
-  $('#changeSize').click(
-    function() {
-    document.getElementsByTagName('body')[0].style.fontSize = '2em';
-    return false;
-  })
-
-
-$('#changeSize1').click(
-    function() {
-    document.getElementsByTagName('body')[0].style.backgroundImage = 'url(img/images.jpeg)';
-    return false;
-  })
-
-
-
-
-
-
-// function top1() {
-//     $('html,body').animate({ scrollTop: 0 }, 'slow');
-// }
-  
-  
-  
-    
