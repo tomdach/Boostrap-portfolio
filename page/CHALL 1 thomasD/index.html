@@ -1,42 +1,118 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-<meta charset="utf-8">
-<link rel="stylesheet" type="text/css" href="css/style.css">
-	<title></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Le Bouquet de Rose - Votre fleuriste de confiance">
+    <title>Le Bouquet de Rose - Accueil</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-<div id="div1">
- <img id="logo1" src="img/logo1.png">
+    <!-- Navigation -->
+    <nav id="div1" class="modern-navbar">
+        <div class="nav-container">
+            <div class="logo-wrapper">
+                <img id="logo1" src="img/logo1.png" alt="Le Bouquet de Rose">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Accueil</a></li>
+                <li><a href="page/page2.html" class="nav-link">Produits</a></li>
+                <li><a href="page/page3.html" class="nav-link">À propos</a></li>
+                <li><a href="page/page4.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
 
+    <!-- Hero Section -->
+    <section id="div2" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 id="titre" class="hero-title">Le Bouquet de Rose</h1>
+            <div class="hero-divider"></div>
+            <h2 class="hero-subtitle">
+                Bienvenue sur le site "Le Bouquet de Rose". Retrouvez toutes les informations 
+                sur nos produits et notre magasin sur ce site !<br><br>
+                Pour toutes questions, n'hésitez pas à aller sur l'onglet "Contact".<br>
+                <span class="highlight">Une bonne visite sur Le Bouquet de Rose</span>
+            </h2>
+            <div id="div3" class="cta-section">
+                <a href="page/page2.html" class="cta-button">
+                    <span>Découvrir nos produits</span>
+                    <i class="fa fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fa fa-chevron-down"></i>
+        </div>
+    </section>
 
-	<ul>
-		<li><a href="index.html"> Accueil</li></a>
-		
-	  <li><a href="page/page2.html">Produit</li></a>
-		<li><a href="page/page3.html">contacter</li></a>
-    <li><a href="page/page4.html"> Nous</a></li>
-		
-	</ul>
-</div>
-<div id="div2">
-    <h1 id="titre">le bouquet de rose</h1>
-    <br>
-    <br>
-    <br>
-    <h2>Bienvenue sur le site "Le bouquet de Rose".Retrouvez toute les informations sur nos produits et notre magasins sur  ce site!<br>
-    <br>
-    Pour toutes questions n'hésitez pas a aller sur l'onglet "contact"
-    Une bonne viste sur le bouquet de rose </h2><br>
-  <div id="div3">
-  	<h1>
-  		<a href="page/page2.html">nos produit</a>
-  	</h1>
-  </div>
-	
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa fa-leaf"></i>
+                    </div>
+                    <h3>Fleurs Fraîches</h3>
+                    <p>Des fleurs fraîchement cueillies chaque jour</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa fa-heart"></i>
+                    </div>
+                    <h3>Compositions Uniques</h3>
+                    <p>Des bouquets personnalisés pour chaque occasion</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fa fa-truck"></i>
+                    </div>
+                    <h3>Livraison Rapide</h3>
+                    <p>Service de livraison disponible dans toute la région</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-</div>
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+            this.classList.toggle('active');
+        });
 
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
 
+        // Scroll indicator animation
+        window.addEventListener('scroll', function() {
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            if (window.scrollY > 100) {
+                scrollIndicator.style.opacity = '0';
+            } else {
+                scrollIndicator.style.opacity = '1';
+            }
+        });
+    </script>
 </body>
-</html> 
+</html>
