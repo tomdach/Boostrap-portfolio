@@ -1,136 +1,499 @@
-*{
-	margin:0;
+/* ========================================
+   PRODUCTS PAGE - LE BOUQUET DE ROSE
+   ======================================== */
+
+* {
+	margin: 0;
 	padding: 0;
+	box-sizing: border-box;
 }
 
-
-#div0{
-	height:60px;
-	width: 100%;
-	border-top: auto;
-	background-color:rgba(150,120,110,0.5);
-    margin-left: auto
+:root {
+	--rose-pink: #ff69b4;
+	--rose-red: #dc143c;
+	--cream: #fff5ee;
+	--gold: #ffd700;
+	--shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
-#logo1{
-
-	float: right;
-	height: 60px;
-	width: 100px;
+html {
+	scroll-behavior: smooth;
 }
-li{
-	display:inline-block;
-	margin-left: 70px;
-	color: blue;
-    
-}
-ul{
-	text-align: center;
-}
-
-	
-
 
 body {
 	background-image: url("../img/flower1.jpg");
-	background-size: 100%;
+	background-size: cover;
+	background-attachment: fixed;
+	background-position: center;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	min-height: 100vh;
+	position: relative;
 }
-#div1{
-	
-	height: 50px;
+
+body::before {
+	content: '';
+	position: fixed;
+	top: 0;
+	left: 0;
 	width: 100%;
-	text-align: center;
-}
-#div6{
-     
-     
-     height: 549px;
-     width: 100%;
-     display: flex;
-justify-content: space-between;
-color: green;
-
-
-
+	height: 100%;
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 182, 193, 0.6));
+	pointer-events: none;
+	z-index: 0;
 }
 
-#div2{
+/* ========================================
+   NAVIGATION
+   ======================================== */
 
-height: 400px;
-width: 250px;
-margin-top: 70px;
-margin-left: 10px;
-
-
-
-}	
-#div3{
-height: 400px;
-width: 250px;
-margin-top: 70px;
-background-color: grey;
-opacity: 0.90;
-
-}
-#div4{
-
-height: 400px;
-width: 250px;
-margin-top: 70px;
-
-
+#div0 {
+	height: 80px;
+	width: 100%;
+	background: rgba(255, 255, 255, 0.95);
+	backdrop-filter: blur(20px);
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 30px;
 }
 
-a {
-	color: blue;
+#logo1 {
+	height: 70px;
+	width: auto;
+	transition: all 0.3s ease;
+	filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.2));
+}
+
+#logo1:hover {
+	transform: scale(1.1) rotate(5deg);
+}
+
+ul {
+	list-style: none;
+	display: flex;
+	gap: 30px;
+	margin: 0;
+	padding: 0;
+}
+
+li {
+	display: inline-block;
+}
+
+li a {
+	color: var(--rose-red);
 	text-decoration: none;
-}
-#div5{
-
-height: 400px;
-width: 250px;
-margin-top: 70px;
-margin-right: 10px;
-
-}
-#image1{
-	height: 40%;
-width: 100%
-
-}
-#image2{
-
-	height: 40%;
-width: 100%
-
-}
-#image3{
-	height: 40%;
-width: 100%;
-
-}
-#image4{
-	height: 40%;
-	width: 100%
-
+	font-size: 1.1rem;
+	font-weight: 600;
+	padding: 10px 20px;
+	border-radius: 50px;
+	transition: all 0.3s ease;
+	position: relative;
+	overflow: hidden;
 }
 
-.h1{
-	font-size: 20px;
-	margin-left: 70px;
+li a::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(135deg, var(--rose-pink), var(--rose-red));
+	transition: left 0.3s ease;
+	z-index: -1;
+	border-radius: 50px;
 }
-.h2{
-	font-size: 20px;
-	margin-left: 70px;
 
+li a:hover {
+	color: white;
+	transform: translateY(-3px);
 }
-.h3{
-	font-size: 20px;
-	margin-left: 70px;
 
+li a:hover::before {
+	left: 0;
 }
-.h4{
-	font-size: 20px;
-	margin-left: 70px;
 
+/* ========================================
+   PAGE HEADER
+   ======================================== */
+
+.page-header {
+	margin-top: 120px;
+	text-align: center;
+	padding: 40px 20px;
+	position: relative;
+	z-index: 1;
+	animation: fadeInDown 1s ease;
+}
+
+@keyframes fadeInDown {
+	from {
+		opacity: 0;
+		transform: translateY(-30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.page-title {
+	font-size: 3rem;
+	background: linear-gradient(135deg, var(--rose-pink), var(--rose-red));
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	font-weight: 800;
+	margin-bottom: 15px;
+	text-shadow: 0 2px 10px rgba(220, 20, 60, 0.2);
+}
+
+.page-subtitle {
+	font-size: 1.3rem;
+	color: #333;
+	font-weight: 500;
+}
+
+/* ========================================
+   PRODUCTS GRID
+   ======================================== */
+
+#div6 {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 30px;
+	max-width: 1400px;
+	margin: 50px auto;
+	padding: 0 30px;
+	position: relative;
+	z-index: 1;
+}
+
+.product-card {
+	background: rgba(255, 255, 255, 0.95);
+	backdrop-filter: blur(20px);
+	border-radius: 25px;
+	overflow: hidden;
+	box-shadow: var(--shadow);
+	transition: all 0.4s ease;
+	border: 2px solid rgba(255, 255, 255, 0.5);
+	animation: fadeInUp 0.8s ease forwards;
+	opacity: 0;
+	padding-bottom: 20px;
+}
+
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(40px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.product-card:hover {
+	transform: translateY(-10px);
+	box-shadow: 0 20px 50px rgba(220, 20, 60, 0.3);
+	border-color: var(--rose-pink);
+}
+
+/* Product Images */
+.product-image-wrapper {
+	position: relative;
+	width: 100%;
+	height: 250px;
+	overflow: hidden;
+}
+
+.product-image-wrapper img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: all 0.5s ease;
+}
+
+.product-badge {
+	position: absolute;
+	top: 15px;
+	right: 15px;
+	background: linear-gradient(135deg, var(--rose-pink), var(--rose-red));
+	color: white;
+	padding: 8px 20px;
+	border-radius: 50px;
+	font-weight: 700;
+	font-size: 0.85rem;
+	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+	animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+	0%, 100% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.05);
+	}
+}
+
+.product-badge.special {
+	background: linear-gradient(135deg, #f093fb, #f5576c);
+}
+
+.product-badge.bestseller {
+	background: linear-gradient(135deg, #ffd700, #ff8c00);
+}
+
+.product-badge.premium {
+	background: linear-gradient(135deg, #8b5cf6, #6366f1);
+}
+
+/* Product Content */
+.product-card h1 {
+	font-size: 1.5rem;
+	color: var(--rose-red);
+	margin: 20px 20px 10px;
+	font-weight: 700;
+}
+
+.product-season {
+	font-size: 1rem;
+	color: #666;
+	margin: 0 20px;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.product-description {
+	font-size: 0.95rem;
+	color: #444;
+	line-height: 1.6;
+	margin: 15px 20px;
+	text-align: justify;
+}
+
+.product-footer {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin: 20px 20px 0;
+	padding-top: 15px;
+	border-top: 2px solid rgba(220, 20, 60, 0.2);
+}
+
+.product-price {
+	font-size: 1.3rem;
+	font-weight: 700;
+	background: linear-gradient(135deg, var(--rose-pink), var(--rose-red));
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+.btn-order {
+	background: linear-gradient(135deg, var(--rose-pink), var(--rose-red));
+	color: white;
+	border: none;
+	padding: 10px 25px;
+	border-radius: 50px;
+	font-weight: 700;
+	font-size: 0.95rem;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	box-shadow: 0 3px 10px rgba(220, 20, 60, 0.3);
+}
+
+.btn-order:hover {
+	transform: scale(1.05);
+	box-shadow: 0 5px 20px rgba(220, 20, 60, 0.5);
+}
+
+.btn-order:active {
+	transform: scale(0.98);
+}
+
+/* ========================================
+   CTA SECTION
+   ======================================== */
+
+.cta-section {
+	text-align: center;
+	padding: 60px 20px;
+	margin: 60px auto 40px;
+	max-width: 900px;
+	background: rgba(255, 255, 255, 0.95);
+	backdrop-filter: blur(20px);
+	border-radius: 30px;
+	box-shadow: var(--shadow);
+	position: relative;
+	z-index: 1;
+	border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.cta-section h2 {
+	font-size: 2.5rem;
+	background: linear-gradient(135deg, var(--rose-pink), var(--rose-red));
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	margin-bottom: 20px;
+	font-weight: 800;
+}
+
+.cta-section p {
+	font-size: 1.2rem;
+	color: #333;
+	margin-bottom: 30px;
+	line-height: 1.8;
+}
+
+.btn-cta {
+	display: inline-block;
+	background: linear-gradient(135deg, var(--rose-pink), var(--rose-red));
+	color: white;
+	text-decoration: none;
+	padding: 15px 50px;
+	border-radius: 50px;
+	font-size: 1.2rem;
+	font-weight: 700;
+	transition: all 0.3s ease;
+	box-shadow: 0 5px 15px rgba(220, 20, 60, 0.3);
+	position: relative;
+	overflow: hidden;
+}
+
+.btn-cta::before {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 0;
+	height: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.3);
+	transform: translate(-50%, -50%);
+	transition: width 0.5s ease, height 0.5s ease;
+}
+
+.btn-cta:hover {
+	transform: translateY(-3px) scale(1.05);
+	box-shadow: 0 10px 30px rgba(220, 20, 60, 0.5);
+}
+
+.btn-cta:hover::before {
+	width: 400px;
+	height: 400px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+	#div0 {
+		flex-direction: column;
+		height: auto;
+		padding: 15px;
+		gap: 15px;
+	}
+	
+	#logo1 {
+		height: 50px;
+	}
+	
+	ul {
+		flex-wrap: wrap;
+		gap: 10px;
+		justify-content: center;
+	}
+	
+	li a {
+		font-size: 0.9rem;
+		padding: 8px 15px;
+	}
+	
+	.page-header {
+		margin-top: 180px;
+	}
+	
+	.page-title {
+		font-size: 2rem;
+	}
+	
+	.page-subtitle {
+		font-size: 1rem;
+	}
+	
+	#div6 {
+		grid-template-columns: 1fr;
+		gap: 20px;
+		padding: 0 20px;
+	}
+	
+	.cta-section h2 {
+		font-size: 1.8rem;
+	}
+	
+	.cta-section p {
+		font-size: 1rem;
+	}
+}
+
+@media (max-width: 480px) {
+	.page-title {
+		font-size: 1.5rem;
+	}
+	
+	.product-card h1 {
+		font-size: 1.2rem;
+	}
+	
+	.btn-cta {
+		padding: 12px 30px;
+		font-size: 1rem;
+	}
+}
+
+/* ========================================
+   CUSTOM SCROLLBAR
+   ======================================== */
+
+::-webkit-scrollbar {
+	width: 12px;
+}
+
+::-webkit-scrollbar-track {
+	background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+	background: linear-gradient(135deg, var(--rose-pink), var(--rose-red));
+	border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: linear-gradient(135deg, var(--rose-red), var(--rose-pink));
+}
+
+/* ========================================
+   SELECTION STYLING
+   ======================================== */
+
+::selection {
+	background: var(--rose-pink);
+	color: white;
+}
+
+::-moz-selection {
+	background: var(--rose-pink);
+	color: white;
 }

@@ -1,15 +1,32 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio professionnel de Thomas Dachicourt - Développeur Web Full Stack spécialisé en HTML, CSS, JavaScript et Bootstrap">
+<meta name="keywords" content="portfolio, développeur web, web développement, HTML, CSS, JavaScript, Bootstrap, Simplon">
+<meta name="author" content="Thomas Dachicourt">
+<meta name="theme-color" content="#667eea">
 <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
 <script src="https://use.fontawesome.com/994b9e380a.js"></script>
-
 <link rel="stylesheet" type="text/css" href="css/style.css">
-	<title></title>
+<title>Thomas Dachicourt - Portfolio Développeur Web</title>
 </head>
 <body>
 
+<!-- Stunning Loading Animation -->
+<div id="pageLoader" class="page-loader">
+	<div class="loader-container">
+		<div class="loader-logo">
+			<span class="loader-letter">T</span>
+			<span class="loader-letter">D</span>
+		</div>
+		<div class="loader-text">Portfolio</div>
+		<div class="loader-bar">
+			<div class="loader-progress"></div>
+		</div>
+	</div>
+</div>
 
  <div id="taille">
 
@@ -30,17 +47,11 @@
      <!-- <button id="top" onclick="top1()" >
       <i class="fa fa-sort-asc" aria-hidden="true"></i> -->
 
-      </button>
       <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
-
-
         <span class="sr-only">Toggle navigation</span>
         <span class="icon-bar"></span>
         <span class="icon-bar"></span>
         <span class="icon-bar"></span>
-      </button
-      <button>
-     
       </button>
       <!-- <a class="navbar-brand"> -->
       	<!-- <img class="logoB" alt="Brand" src="img/img8.png"> -->
@@ -96,8 +107,8 @@
   <div class="row" id="home">
           <div id="home" class="col-md-12 ">
 
-            <h1 id="portefolio" id="h1">Bonjour et bienvenue à tous sur mon portfolio</h1>
-            <p id="presentation">Par ce portfolio je vais vous montrer mais compétences et mes réalisations </p>
+            <h1 id="portefolio">Bonjour et bienvenue sur mon portfolio</h1>
+            <p id="presentation">Développeur Web Passionné | Découvrez mes compétences et réalisations créatives</p>
               <div class="btn-group" role="group" aria-label="..."> 
 
           
@@ -112,7 +123,7 @@
 
 <div class="container-fluid">
    <div class="row text-center" id="milieux"> 
-          <h1>My carousel</h1>
+          <h1>Mes Projets</h1>
           <br>
           <br>
           <div id="centre" class="col-md-6 col-xs-6">
@@ -182,7 +193,7 @@
            <img class="col-md-6 left  img-responsive" id="fcb" src="img/fcb.jpg">
            <!-- <iframe class="col-md-6 right" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2533.8363990972757!2d1.610723151266606!3d50.574405679392!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47ddd17784f96021%3A0xb63d2ae529158258!2s80+Rue+du+Vieux+Moulin%2C+62176+Camiers!5e0!3m2!1sfr!2sfr!4v1481622386713" width="400" height="300" frameborder="0" style="border:0" allowfullscreen></iframe> -->
            <div class="col-md-6 right">
-              <p id="presentation1">Bonjour je m'appelle Thomas Dachicourt j'ai 18 ans je vis à Camiers je suis en formation web développement chez Simplon qui se situe à Boulogne-sur-mer</p>
+              <p id="presentation1">👋 Bonjour ! Je m'appelle Thomas Dachicourt, j'ai 18 ans et je vis à Camiers. Actuellement en formation de développement web chez Simplon à Boulogne-sur-Mer, je suis passionné par la création d'expériences web modernes et innovantes.</p>
            </div>
 
            <div class="row col-md-6 right">
@@ -450,7 +461,33 @@
 
 <script type="text/javascript" src="js/jquery.dotter.min.js"></script>
 <script type="text/javascript" src="js/jquery-3.1.1.min.js"></script>
-<script type="text/javascript" src="js/for.js"></script>
 <script type="text/javascript" src="js/bootstrap.min.js"></script>
+<script type="text/javascript" src="js/for.js"></script>
+
+<script>
+// Loading Animation Controller
+window.addEventListener('load', function() {
+	setTimeout(function() {
+		document.getElementById('pageLoader').style.opacity = '0';
+		setTimeout(function() {
+			document.getElementById('pageLoader').style.display = 'none';
+		}, 500);
+	}, 1500);
+});
+
+// Simulate loading progress
+var progress = 0;
+var progressBar = document.querySelector('.loader-progress');
+var loadInterval = setInterval(function() {
+	progress += Math.random() * 30;
+	if (progress >= 100) {
+		progress = 100;
+		clearInterval(loadInterval);
+	}
+	if (progressBar) {
+		progressBar.style.width = progress + '%';
+	}
+}, 100);
+</script>
 </body>
 </html>

@@ -1,86 +1,164 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" type="text/css" href="../css/page4.css">
-	<title></title>
+<title>Contact - Le Bouquet de Rose</title>
 </head>
 <body>
 <div id="div1">
- <img id="logo1" src="../img/logo1.png">
+ <img id="logo1" src="../img/logo1.png" alt="Le Bouquet de Rose Logo">
 
-
-		<ul>
-		<li><a href="../index.html"> Accueil</li></a>
-		<li><a href="page2.html">Produit</li></a>
-		<li><a href="page3.html">contacter</li></a>
-        <li><a href="page4.html"> Nous</a></li>
-		
+	<ul>
+		<li><a href="../index.html">🏠 Accueil</a></li>
+		<li><a href="page2.html">🌹 Produits</a></li>
+		<li><a href="page3.html">📧 À Propos</a></li>
+		<li><a href="page4.html">💬 Contact</a></li>
 	</ul>
 </div>
-<h1>Contact</h1>
 
-<header>
-	
+<div class="page-header">
+	<h1 class="page-title">💌 Contactez-nous 💌</h1>
+	<p class="page-subtitle">Nous sommes à votre écoute pour toutes vos demandes</p>
+</div>
 
-	     
-	         
-	         <br>
-		     <form>
-				nom :<br>
-				<input type="text" name="nom"><br>
-				<br>
-	    	
-				Prenom :<br>
-				<input type="text" name="Prenom"><br>
-				<br>
-	    	
-				Mail :<br>
-				<input type="text" name="mail"><br>
-				<br>
-	    	
-	    	
-				objet :<br>
-				<input type="text" name="objet"><br>
-				<br>
+<div class="contact-container">
+	<div class="contact-form-section">
+		<h2>✉️ Envoyez-nous un message</h2>
+		<form id="contactForm">
+			<div class="form-group">
+				<label for="nom">👤 Nom</label>
+				<input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+			</div>
 
-			
-				<label form="Message" cols="40" rows="8">Message</label>
-				<br>
-				<textarea></textarea>
-				<br>
-				<br>
-                <input id="input" type="submit" value="envoyé">
+			<div class="form-group">
+				<label for="prenom">👤 Prénom</label>
+				<input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required>
+			</div>
 
-	    	</form>	
+			<div class="form-group">
+				<label for="mail">📧 Email</label>
+				<input type="email" id="mail" name="mail" placeholder="votre.email@exemple.com" required>
+			</div>
 
+			<div class="form-group">
+				<label for="phone">📱 Téléphone</label>
+				<input type="tel" id="phone" name="phone" placeholder="06 00 00 00 00">
+			</div>
 
+			<div class="form-group">
+				<label for="objet">📝 Objet</label>
+				<input type="text" id="objet" name="objet" placeholder="Objet de votre message" required>
+			</div>
+
+			<div class="form-group">
+				<label for="message">💬 Message</label>
+				<textarea id="message" name="message" rows="6" placeholder="Écrivez votre message ici..." required></textarea>
+			</div>
+
+			<button type="submit" class="btn-submit">
+				<span class="btn-text">Envoyer</span>
+				<span class="btn-icon">✈️</span>
+			</button>
+		</form>
+		
+		<div id="successMessage" class="success-message">
+			✅ Votre message a été envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.
 		</div>
+	</div>
+
+	<div class="contact-info-section">
+		<h2>📍 Nos Coordonnées</h2>
+		
+		<div class="info-card">
+			<div class="info-icon">🏪</div>
+			<h3>Notre Boutique</h3>
+			<p>Le Bouquet de Rose<br>123 Rue des Fleurs<br>75001 Paris, France</p>
+		</div>
+
+		<div class="info-card">
+			<div class="info-icon">📞</div>
+			<h3>Téléphone</h3>
+			<p><a href="tel:+33123456789">+33 1 23 45 67 89</a></p>
+		</div>
+
+		<div class="info-card">
+			<div class="info-icon">📠</div>
+			<h3>Fax</h3>
+			<p>+33 1 23 45 67 90</p>
+		</div>
+
+		<div class="info-card">
+			<div class="info-icon">📧</div>
+			<h3>Email</h3>
+			<p><a href="mailto:contact@lebouquetderose.fr">contact@lebouquetderose.fr</a></p>
+		</div>
+
+		<div class="info-card">
+			<div class="info-icon">🕐</div>
+			<h3>Horaires d'ouverture</h3>
+			<p>
+				Lundi - Samedi: 9h00 - 19h00<br>
+				Dimanche: 10h00 - 17h00
+			</p>
+		</div>
+
+		<div class="social-links">
+			<h3>🌐 Suivez-nous</h3>
+			<div class="social-icons">
+				<a href="#" class="social-icon facebook">f</a>
+				<a href="#" class="social-icon instagram">📷</a>
+				<a href="#" class="social-icon twitter">🐦</a>
+				<a href="#" class="social-icon pinterest">📌</a>
+			</div>
+		</div>
+
+		<div class="wood-image">
+			<img id="img" src="../img/wood4.png" alt="Décoration">
+		</div>
+	</div>
+</div>
+
+<script>
+	// Form submission handling
+	document.getElementById('contactForm').addEventListener('submit', function(e) {
+		e.preventDefault();
+		
+		// Show success message
+		const successMsg = document.getElementById('successMessage');
+		successMsg.style.display = 'block';
+		successMsg.style.animation = 'slideInDown 0.5s ease';
+		
+		// Reset form
+		this.reset();
+		
+		// Hide success message after 5 seconds
+		setTimeout(() => {
+			successMsg.style.animation = 'slideOutUp 0.5s ease';
+			setTimeout(() => {
+				successMsg.style.display = 'none';
+			}, 500);
+		}, 5000);
+	});
 	
-
-     <div id="div4">
-     	<ul>
-     		<li>-Adresse</li>
-     		<br>
-     		<li>-tel </li>
-     		<br>
-     		<li>-faxe</li>
-     		<br>
-     		<li>-mail</li>
-     		<br>
-     	</ul>
-     	<br>
-     	<br>
-     	<br>
-     	<img id="img" src="../img/wood4.png">
-     </div>
-</header>
-
-
-
-
-
-
+	// Add animation to info cards
+	const infoCards = document.querySelectorAll('.info-card');
+	infoCards.forEach((card, index) => {
+		card.style.animationDelay = (index * 0.1) + 's';
+	});
+	
+	// Input focus effects
+	const inputs = document.querySelectorAll('input, textarea');
+	inputs.forEach(input => {
+		input.addEventListener('focus', function() {
+			this.parentElement.style.transform = 'translateX(5px)';
+		});
+		input.addEventListener('blur', function() {
+			this.parentElement.style.transform = 'translateX(0)';
+		});
+	});
+</script>
 
 </body>
-</html>	
+</html>

@@ -1,16 +1,88 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" type="text/css" href="css/exo3.css">
-	<title></title>
+<title>Visage Créatif - Portfolio Thomas</title>
 </head>
 <body>
-<div id="div0">
-<div id="div1"></div>
-<div id="div2"></div>
-<div id="div3"></div>
-<div id="div4"></div>
+
+<div class="page-header">
+	<h1 class="page-title">🎨 Composition Géométrique 🎨</h1>
+	<p class="page-subtitle">Exploration créative avec CSS</p>
+	<a href="../../index.html" class="btn-home">← Retour au Portfolio</a>
 </div>
+
+<div id="div0" class="face-container">
+	<div id="div1" class="face-part eye-left">
+		<div class="pupil"></div>
+		<div class="sparkle"></div>
+	</div>
+	<div id="div2" class="face-part eye-right">
+		<div class="pupil"></div>
+		<div class="sparkle"></div>
+	</div>
+	<div id="div3" class="face-part nose"></div>
+	<div id="div4" class="face-part mouth">
+		<div class="smile-curve"></div>
+	</div>
+	<div class="face-outline"></div>
+	<div class="hair-left"></div>
+	<div class="hair-right"></div>
+	<div class="cheek cheek-left"></div>
+	<div class="cheek cheek-right"></div>
+</div>
+
+<div class="info-panel">
+	<h2>💡 À propos de cette création</h2>
+	<p>Une composition créative réalisée uniquement avec HTML et CSS, sans aucune image. Cette expérience démontre la puissance des propriétés CSS modernes pour créer des formes et des animations complexes.</p>
+	<div class="tech-stack">
+		<span class="tech-badge">HTML5</span>
+		<span class="tech-badge">CSS3</span>
+		<span class="tech-badge">Animations</span>
+		<span class="tech-badge">Flexbox</span>
+	</div>
+</div>
+
+<script>
+	// Interactive eye tracking
+	document.addEventListener('mousemove', function(e) {
+		const pupils = document.querySelectorAll('.pupil');
+		const eyes = document.querySelectorAll('.eye-left, .eye-right');
+		
+		eyes.forEach((eye, index) => {
+			const eyeRect = eye.getBoundingClientRect();
+			const eyeCenterX = eyeRect.left + eyeRect.width / 2;
+			const eyeCenterY = eyeRect.top + eyeRect.height / 2;
+			
+			const angle = Math.atan2(e.clientY - eyeCenterY, e.clientX - eyeCenterX);
+			const distance = Math.min(15, Math.hypot(e.clientX - eyeCenterX, e.clientY - eyeCenterY) / 20);
+			
+			const pupilX = Math.cos(angle) * distance;
+			const pupilY = Math.sin(angle) * distance;
+			
+			pupils[index].style.transform = `translate(${pupilX}px, ${pupilY}px)`;
+		});
+	});
+	
+	// Smile on click
+	const mouth = document.querySelector('.mouth');
+	mouth.addEventListener('click', function() {
+		this.classList.toggle('laughing');
+	});
+	
+	// Blink animation
+	setInterval(() => {
+		const eyes = document.querySelectorAll('.eye-left, .eye-right');
+		eyes.forEach(eye => {
+			eye.classList.add('blinking');
+			setTimeout(() => {
+				eye.classList.remove('blinking');
+			}, 200);
+		});
+	}, 4000);
+</script>
+
 </body>
 </html>

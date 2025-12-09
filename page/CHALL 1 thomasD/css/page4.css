@@ -1,93 +1,569 @@
-*{
-	margin:0;
+/* ========================================
+   CONTACT PAGE - LE BOUQUET DE ROSE
+   ======================================== */
+
+* {
+	margin: 0;
 	padding: 0;
-	color: white;
+	box-sizing: border-box;
+}
+
+:root {
+	--rose-pink: #ff69b4;
+	--rose-red: #dc143c;
+	--cream: #fff5ee;
+	--shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+html {
+	scroll-behavior: smooth;
 }
 
 body {
-	background-image: url("../img/wood1.jpg");
-	background-size: 100%;
-
+	background: linear-gradient(135deg, #ffeef8 0%, #ffe4f1 50%, #ffd6e8 100%);
+	background-attachment: fixed;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	min-height: 100vh;
+	position: relative;
 }
-#div1{
-	height:60px;
+
+body::before {
+	content: '🌹';
+	position: fixed;
+	font-size: 200px;
+	opacity: 0.05;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+	z-index: 0;
+}
+
+/* ========================================
+   NAVIGATION
+   ======================================== */
+
+#div1 {
+	height: 80px;
 	width: 100%;
-	border-top: auto;
-	background-color:rgba(150,120,110,0.5);
-	
-
-
-}
-
-#logo1{
-
-	float: right;
-	height: 60px;
-	width: 100px;
-}
-
-#div1 li{
-	display:inline-block;
-	margin-left: 70px;
-	color: blue;
-    
-}
-#div1 ul{
-	text-align: center;
-
-}
-h1{
-	padding: top;
-}
-
-
-
-
-#div4{
-	
+	background: rgba(255, 255, 255, 0.95);
+	backdrop-filter: blur(20px);
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 1000;
 	display: flex;
-	flex-flow: column wrap;
-	align-items: flex-start;
-	width: 40%;
-	
-	height: 500px;
-
-
-
-
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 30px;
 }
-#div4 li{
+
+#logo1 {
+	height: 70px;
+	width: auto;
+	transition: all 0.3s ease;
+	filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.2));
+}
+
+#logo1:hover {
+	transform: scale(1.1) rotate(5deg);
+}
+
+ul {
 	list-style: none;
-	
-
-}
-#img{
-	
-	height: 40%;
-	width: 100%;
-	margin-top: 100px;
+	display: flex;
+	gap: 30px;
+	margin: 0;
+	padding: 0;
 }
 
-header{
-
-	display: flex ;
-	justify-content: center;
-}
-form{
-	
-	height: 100%;
-	width: 40%;
-	margin-right: 200px;
-	margin-top: 70px;
-}
-#input{
-	border-radius: 0%
+li {
+	display: inline-block;
 }
 
-input {
-	color: black;
-}
-a {
-	color: blue;
+li a {
+	color: var(--rose-red);
 	text-decoration: none;
+	font-size: 1.1rem;
+	font-weight: 600;
+	padding: 10px 20px;
+	border-radius: 50px;
+	transition: all 0.3s ease;
+	position: relative;
+	overflow: hidden;
+}
+
+li a::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(135deg, var(--rose-pink), var(--rose-red));
+	transition: left 0.3s ease;
+	z-index: -1;
+	border-radius: 50px;
+}
+
+li a:hover {
+	color: white;
+	transform: translateY(-3px);
+}
+
+li a:hover::before {
+	left: 0;
+}
+
+/* ========================================
+   PAGE HEADER
+   ======================================== */
+
+.page-header {
+	margin-top: 120px;
+	text-align: center;
+	padding: 40px 20px;
+	position: relative;
+	z-index: 1;
+	animation: fadeInDown 1s ease;
+}
+
+@keyframes fadeInDown {
+	from {
+		opacity: 0;
+		transform: translateY(-30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.page-title {
+	font-size: 3rem;
+	background: linear-gradient(135deg, var(--rose-pink), var(--rose-red));
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	font-weight: 800;
+	margin-bottom: 15px;
+}
+
+.page-subtitle {
+	font-size: 1.3rem;
+	color: #333;
+	font-weight: 500;
+}
+
+/* ========================================
+   CONTACT CONTAINER
+   ======================================== */
+
+.contact-container {
+	display: grid;
+	grid-template-columns: 1.5fr 1fr;
+	gap: 40px;
+	max-width: 1400px;
+	margin: 50px auto;
+	padding: 0 30px 50px;
+	position: relative;
+	z-index: 1;
+}
+
+/* ========================================
+   FORM SECTION
+   ======================================== */
+
+.contact-form-section {
+	background: rgba(255, 255, 255, 0.95);
+	backdrop-filter: blur(20px);
+	border-radius: 30px;
+	padding: 40px;
+	box-shadow: var(--shadow);
+	border: 2px solid rgba(255, 255, 255, 0.5);
+	animation: slideInLeft 0.8s ease;
+}
+
+@keyframes slideInLeft {
+	from {
+		opacity: 0;
+		transform: translateX(-50px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+.contact-form-section h2 {
+	font-size: 2rem;
+	background: linear-gradient(135deg, var(--rose-pink), var(--rose-red));
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	margin-bottom: 30px;
+	font-weight: 700;
+}
+
+.form-group {
+	margin-bottom: 25px;
+	transition: all 0.3s ease;
+}
+
+.form-group label {
+	display: block;
+	font-size: 1rem;
+	font-weight: 600;
+	color: #333;
+	margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+	width: 100%;
+	padding: 15px 20px;
+	border: 2px solid rgba(220, 20, 60, 0.2);
+	border-radius: 15px;
+	font-size: 1rem;
+	font-family: inherit;
+	transition: all 0.3s ease;
+	background: rgba(255, 255, 255, 0.8);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+	outline: none;
+	border-color: var(--rose-pink);
+	box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.2);
+	background: white;
+}
+
+.form-group textarea {
+	resize: vertical;
+	min-height: 120px;
+}
+
+.btn-submit {
+	width: 100%;
+	background: linear-gradient(135deg, var(--rose-pink), var(--rose-red));
+	color: white;
+	border: none;
+	padding: 18px 40px;
+	border-radius: 50px;
+	font-size: 1.2rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	box-shadow: 0 5px 15px rgba(220, 20, 60, 0.3);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	margin-top: 30px;
+}
+
+.btn-submit:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 10px 30px rgba(220, 20, 60, 0.5);
+}
+
+.btn-submit:active {
+	transform: translateY(-1px);
+}
+
+.success-message {
+	display: none;
+	background: linear-gradient(135deg, #10b981, #059669);
+	color: white;
+	padding: 20px;
+	border-radius: 15px;
+	margin-top: 20px;
+	font-weight: 600;
+	text-align: center;
+	box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+}
+
+@keyframes slideInDown {
+	from {
+		opacity: 0;
+		transform: translateY(-20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes slideOutUp {
+	from {
+		opacity: 1;
+		transform: translateY(0);
+	}
+	to {
+		opacity: 0;
+		transform: translateY(-20px);
+	}
+}
+
+/* ========================================
+   INFO SECTION
+   ======================================== */
+
+.contact-info-section {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	animation: slideInRight 0.8s ease;
+}
+
+@keyframes slideInRight {
+	from {
+		opacity: 0;
+		transform: translateX(50px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+.contact-info-section h2 {
+	font-size: 2rem;
+	background: linear-gradient(135deg, var(--rose-pink), var(--rose-red));
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	margin-bottom: 10px;
+	font-weight: 700;
+}
+
+.info-card {
+	background: rgba(255, 255, 255, 0.95);
+	backdrop-filter: blur(20px);
+	border-radius: 20px;
+	padding: 25px;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+	border: 2px solid rgba(255, 255, 255, 0.5);
+	transition: all 0.3s ease;
+	animation: fadeInUp 0.8s ease forwards;
+	opacity: 0;
+}
+
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.info-card:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 10px 25px rgba(220, 20, 60, 0.2);
+	border-color: var(--rose-pink);
+}
+
+.info-icon {
+	font-size: 2.5rem;
+	margin-bottom: 10px;
+}
+
+.info-card h3 {
+	font-size: 1.2rem;
+	color: var(--rose-red);
+	margin-bottom: 10px;
+	font-weight: 700;
+}
+
+.info-card p {
+	color: #444;
+	line-height: 1.6;
+	font-size: 1rem;
+}
+
+.info-card a {
+	color: var(--rose-red);
+	text-decoration: none;
+	font-weight: 600;
+	transition: all 0.3s ease;
+}
+
+.info-card a:hover {
+	color: var(--rose-pink);
+	text-decoration: underline;
+}
+
+/* Social Links */
+.social-links {
+	background: rgba(255, 255, 255, 0.95);
+	backdrop-filter: blur(20px);
+	border-radius: 20px;
+	padding: 25px;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+	border: 2px solid rgba(255, 255, 255, 0.5);
+	text-align: center;
+}
+
+.social-links h3 {
+	font-size: 1.2rem;
+	color: var(--rose-red);
+	margin-bottom: 20px;
+	font-weight: 700;
+}
+
+.social-icons {
+	display: flex;
+	justify-content: center;
+	gap: 15px;
+}
+
+.social-icon {
+	width: 50px;
+	height: 50px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(135deg, var(--rose-pink), var(--rose-red));
+	color: white;
+	text-decoration: none;
+	border-radius: 50%;
+	font-size: 1.5rem;
+	font-weight: 700;
+	transition: all 0.3s ease;
+	box-shadow: 0 3px 10px rgba(220, 20, 60, 0.3);
+}
+
+.social-icon:hover {
+	transform: translateY(-5px) scale(1.1);
+	box-shadow: 0 8px 20px rgba(220, 20, 60, 0.5);
+}
+
+/* Wood Image */
+.wood-image {
+	text-align: center;
+	margin-top: 20px;
+}
+
+#img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 15px;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+	transition: all 0.3s ease;
+}
+
+#img:hover {
+	transform: scale(1.05) rotate(2deg);
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 968px) {
+	.contact-container {
+		grid-template-columns: 1fr;
+	}
+	
+	#div1 {
+		flex-direction: column;
+		height: auto;
+		padding: 15px;
+		gap: 15px;
+	}
+	
+	ul {
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+	
+	.page-header {
+		margin-top: 180px;
+	}
+}
+
+@media (max-width: 768px) {
+	.page-title {
+		font-size: 2rem;
+	}
+	
+	.page-subtitle {
+		font-size: 1rem;
+	}
+	
+	.contact-form-section,
+	.contact-info-section {
+		padding: 30px 20px;
+	}
+	
+	.contact-form-section h2,
+	.contact-info-section h2 {
+		font-size: 1.5rem;
+	}
+}
+
+@media (max-width: 480px) {
+	.page-title {
+		font-size: 1.5rem;
+	}
+	
+	.form-group input,
+	.form-group textarea {
+		padding: 12px 15px;
+	}
+	
+	.btn-submit {
+		padding: 15px 30px;
+		font-size: 1rem;
+	}
+	
+	.social-icons {
+		gap: 10px;
+	}
+	
+	.social-icon {
+		width: 45px;
+		height: 45px;
+		font-size: 1.3rem;
+	}
+}
+
+/* ========================================
+   CUSTOM SCROLLBAR
+   ======================================== */
+
+::-webkit-scrollbar {
+	width: 12px;
+}
+
+::-webkit-scrollbar-track {
+	background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+	background: linear-gradient(135deg, var(--rose-pink), var(--rose-red));
+	border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: linear-gradient(135deg, var(--rose-red), var(--rose-pink));
+}
+
+/* ========================================
+   SELECTION STYLING
+   ======================================== */
+
+::selection {
+	background: var(--rose-pink);
+	color: white;
+}
+
+::-moz-selection {
+	background: var(--rose-pink);
+	color: white;
 }

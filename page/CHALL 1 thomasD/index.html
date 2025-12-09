@@ -1,11 +1,51 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Le Bouquet de Rose - Votre fleuriste de confiance pour toutes les occasions">
+<meta name="keywords" content="fleuriste, bouquet, rose, fleurs, livraison">
 <link rel="stylesheet" type="text/css" href="css/style.css">
-	<title></title>
+<title>Le Bouquet de Rose - Fleuriste</title>
 </head>
 <body>
+<!-- Loading Animation -->
+<div class="page-loader" id="pageLoader">
+	<div class="loader-rose">🌹</div>
+</div>
+
+<script>
+	// Hide loader after page loads
+	window.addEventListener('load', function() {
+		setTimeout(function() {
+			document.getElementById('pageLoader').classList.add('hidden');
+		}, 1000);
+	});
+	
+	// Create floating flowers
+	function createFloatingFlower() {
+		const flowers = ['🌹', '🌺', '🌸', '🌼', '🌻', '💐'];
+		const flower = document.createElement('div');
+		flower.className = 'flower-decoration';
+		flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+		flower.style.left = Math.random() * 100 + '%';
+		flower.style.animationDuration = (Math.random() * 10 + 10) + 's';
+		flower.style.animationDelay = Math.random() * 5 + 's';
+		document.body.appendChild(flower);
+		
+		setTimeout(() => {
+			flower.remove();
+		}, 20000);
+	}
+	
+	// Create flowers periodically
+	setInterval(createFloatingFlower, 3000);
+	
+	// Create initial flowers
+	for (let i = 0; i < 5; i++) {
+		setTimeout(createFloatingFlower, i * 500);
+	}
+</script>
 <div id="div1">
  <img id="logo1" src="img/logo1.png">
 
@@ -24,10 +64,17 @@
     <br>
     <br>
     <br>
-    <h2>Bienvenue sur le site "Le bouquet de Rose".Retrouvez toute les informations sur nos produits et notre magasins sur  ce site!<br>
-    <br>
-    Pour toutes questions n'hésitez pas a aller sur l'onglet "contact"
-    Une bonne viste sur le bouquet de rose </h2><br>
+    <h2>
+    	🌹 Bienvenue chez "Le Bouquet de Rose" 🌹<br><br>
+    	Découvrez notre sélection exceptionnelle de fleurs fraîches et créations florales pour embellir tous vos moments spéciaux. Que ce soit pour un mariage, un anniversaire ou simplement pour faire plaisir, nous créons des compositions uniques avec passion et créativité.<br>
+    	<br>
+    	✨ Des fleurs fraîches livrées chaque jour<br>
+    	💝 Des créations personnalisées selon vos souhaits<br>
+    	🚚 Livraison rapide dans toute la région<br>
+    	<br>
+    	Pour toute question, n'hésitez pas à nous contacter via l'onglet "contact".<br>
+    	Bonne visite chez Le Bouquet de Rose !
+    </h2><br>
   <div id="div3">
   	<h1>
   		<a href="page/page2.html">nos produit</a>
